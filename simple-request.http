@@ -1,0 +1,4 @@
+@baseUrl = https://your-portfolio.vercel.app
+
+GET {{baseUrl}}/
+Content-Type: application/json
