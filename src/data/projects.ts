@@ -1,15 +1,92 @@
 export type Category = "AI/ML" | "Full-Stack" | "Data Science" | "Computer Vision" | "Signal Processing";
 export type Project = {
-  slug: string; name: string; tagline: string; period: string;
-  status: "Completed" | "Ongoing / experimental" | "Prototype";
+  slug: string; name: string; tagline: string; summary?: string; period?: string;
+  status?: "Completed" | "Ongoing / experimental" | "Prototype";
   categories: Category[]; featured?: boolean;
   problem: string; solution: string; features: string[]; stack: string[];
-  architecture: string[]; implementation: string[]; future: string[];
+  architecture: string[]; implementation: string[]; future?: string[];
   repo: string; demo?: string; note?: string;
-  visual: "nutri" | "crime" | "dtmf" | "face" | "tower" | "sky" | "traffic" | "entity";
+  visual: "nutri" | "crime" | "dtmf" | "face" | "tower" | "sky" | "traffic" | "entity" | "video" | "ride";
+  image?: { src: string; alt: string; width: number; height: number };
 };
 
 export const projects: Project[] = [
+  {
+    slug: "videomind-ai",
+    name: "VideoMind AI",
+    tagline: "Multilingual video transcription & search",
+    summary: "Turn uploaded videos and supported YouTube captions into timestamped transcripts, subtitles, chapter outlines, and study materials. Search by meaning or ask questions grounded in the transcript.",
+    status: "Prototype",
+    categories: ["AI/ML", "Full-Stack"],
+    problem: "Long videos are hard to search, review, and reuse across languages.",
+    solution: "A video workspace that lets users edit, translate, and summarize transcripts, export subtitles, and chat with answers linked to the relevant moments in a video.",
+    features: [
+      "Multilingual speech recognition for uploaded videos and caption import from supported public YouTube URLs",
+      "Timestamped transcript editing and segment-by-segment translation",
+      "AI summaries, chapter outlines, study materials, and subtitle export",
+      "Semantic search and retrieval-augmented generation (RAG) for answers with timestamped sources",
+    ],
+    stack: ["React", "TypeScript", "FastAPI", "faster-whisper", "FFmpeg", "Sentence Transformers", "PostgreSQL / pgvector"],
+    architecture: ["Video or captions", "Timestamped transcript", "Multilingual embeddings", "Vector retrieval", "Search and grounded answers"],
+    implementation: [
+      "FastAPI runs transcription in the background using FFmpeg and faster-whisper.",
+      "Sentence Transformers embed transcript chunks for retrieval. Docker uses PostgreSQL with pgvector, and local development can use SQLite.",
+      "An OpenAI-compatible model endpoint powers translation, summaries, study tools, and chat.",
+    ],
+    repo: "https://github.com/amanjha7783/Transcript-Ai",
+    visual: "video",
+    image: { src: "/images/projects/videomind-ai.webp", alt: "VideoMind AI welcome screen showcasing its transcription and video study tools", width: 960, height: 540 },
+  },
+  {
+    slug: "traffic-analytics-dashboard", name: "TrafficOps",
+    tagline: "Traffic Intelligence & Intelligent Route Planning System", period: "Sep 2026 – Nov 2026",
+    summary: "Monitor live traffic, analyze vehicle trajectories and congestion, and plan routes on the OpenStreetMap road network with machine-learning travel-time forecasts.",
+    status: "Completed", categories: ["AI/ML", "Full-Stack", "Computer Vision"], featured: true,
+    problem: "Urban transit systems require synchronized video tracking, travel time prediction, and route intelligence to mitigate bottlenecks.",
+    solution: "An interactive React and FastAPI dashboard combining live camera monitoring, historical traffic analytics, vehicle trajectories, travel-time prediction, and road-network routing.",
+    features: [
+      "Real-time vehicle detection and tracking with YOLOv8 and ONNX Runtime",
+      "Vehicle trajectory analysis and intersection risk heatmaps",
+      "Historical congestion analytics and 24-hour travel-time forecasts using XGBoost",
+      "Route planning on OpenStreetMap roads with OSRM",
+      "Interactive maps and charts with Leaflet and Recharts",
+    ],
+    stack: ["React 19", "TypeScript", "Tailwind CSS", "FastAPI", "Python", "YOLOv8 (ONNX)", "XGBoost", "Leaflet", "OSRM", "Recharts"],
+    architecture: ["Traffic Camera Feeds", "YOLOv8 ONNX Inference", "FastAPI Analytics Server", "XGBoost Travel Time Predictor & OSRM Engine", "React 19 Interactive Dashboard"],
+    implementation: [
+      "Runs YOLOv8 inference with ONNX Runtime and records vehicle trajectories and counts.",
+      "Forecasts travel time from historical traffic data with an XGBoost model.",
+      "Queries OSRM for road geometry, distance, and turn-by-turn instructions.",
+    ],
+    future: ["Connect multi-camera edge streams via RTSP", "Add live incident detection alerts (accidents, stalled vehicles)", "Integrate with municipal adaptive signal systems"],
+    repo: "https://github.com/amanjha7783/Traffic_Analytics_Dashboard", visual: "traffic",
+    image: { src: "/images/projects/trafficops.webp", alt: "TrafficOps camera footage with bounding boxes identifying cars, buses, and pedestrians at a junction", width: 960, height: 540 },
+  },
+  {
+    slug: "ridemesh",
+    name: "RideMesh",
+    tagline: "Live ride booking for passengers and captains",
+    summary: "Passengers compare fares in INR, book a bike, auto-rickshaw, or cab, and track their ride. Captains accept nearby requests and manage trips from pickup to drop-off.",
+    categories: ["Full-Stack"],
+    problem: "Passengers need clear fares and live trip updates, while captains need a way to find and manage nearby rides.",
+    solution: "Separate passenger and captain interfaces share a live map and trip status, from booking and pickup verification through drop-off and ride history.",
+    features: [
+      "Fare comparison in INR across bikes, auto-rickshaws, and cabs",
+      "Captain availability and dispatch of nearby ride requests",
+      "Four-digit passenger PIN for pickup verification",
+      "Live ride tracking with the route, estimated time, remaining distance, and trip duration",
+      "Pickup-to-drop-off trip management and ride history for passengers and captains",
+    ],
+    stack: ["React", "Express", "Socket.IO", "MapLibre GL", "PostgreSQL / PostGIS", "Citus", "Redis"],
+    architecture: ["Passenger and captain apps", "Express API", "PostgreSQL, PostGIS and Citus", "Redis dispatch", "Live Socket.IO updates"],
+    implementation: [
+      "PostGIS handles spatial queries and Citus distributes ride tables.",
+      "Redis coordinates dispatch and captain availability, while Socket.IO delivers live trip updates to both interfaces.",
+    ],
+    repo: "https://github.com/amanjha7783/Ridemesh",
+    visual: "ride",
+    image: { src: "/images/projects/ridemesh.webp", alt: "RideMesh fleet artwork showing a bike, auto-rickshaw, and cab", width: 576, height: 324 },
+  },
   {
     slug: "nutriscan-pro", name: "AI-Powered Food Nutrition & Diet Planner — NutriScan Pro", tagline: "Dietary health prediction & personalized nutrition plans", period: "Mar 2026 – Jun 2026",
     status: "Completed", categories: ["AI/ML", "Full-Stack", "Data Science"], featured: true,
@@ -55,28 +132,6 @@ export const projects: Project[] = [
     future: ["Incorporate temporal forecasting with LSTM/transformer architectures", "Implement role-based authorization controls (RBAC)", "Add automated report generation for precincts"],
     repo: "https://github.com/amanjha7783/ai-crime-analytics-platform", visual: "crime",
     note: "All demonstrations use synthetic data created for Datathon 2026. Contains no real police records and is not affiliated with or deployed by Karnataka State Police.",
-  },
-  {
-    slug: "traffic-analytics-dashboard", name: "Traffic Analytics Dashboard", tagline: "Automated vehicle tracking, travel time forecasting & OSRM routing", period: "Sep 2026 – Nov 2026",
-    status: "Completed", categories: ["AI/ML", "Full-Stack", "Computer Vision"], featured: true,
-    problem: "Urban transit systems require synchronized video tracking, travel time prediction, and route intelligence to mitigate bottlenecks.",
-    solution: "A full stack intelligent traffic dashboard using React, FastAPI, and YOLOv8 for automated vehicle tracking, with predictive machine learning models for travel time forecasting and interactive OSRM road graph routing.",
-    features: [
-      "Built full stack intelligent traffic dashboard using React, FastAPI, and YOLOv8 for automated vehicle tracking",
-      "Implemented predictive machine learning models for travel time forecasting using XGBoost",
-      "Interactive OSRM road graph routing with congestion-aware path analysis",
-      "Vehicle trajectory tracking, intersection risk heatmaps, and analytics charts with Recharts & Leaflet",
-      "ONNX runtime acceleration for low-latency YOLOv8 object detection inference"
-    ],
-    stack: ["React 19", "TypeScript", "Tailwind CSS", "FastAPI", "Python", "YOLOv8 (ONNX)", "XGBoost", "Leaflet", "OSRM", "Recharts"],
-    architecture: ["Traffic Camera Feeds", "YOLOv8 ONNX Inference", "FastAPI Analytics Server", "XGBoost Travel Time Predictor & OSRM Engine", "React 19 Interactive Dashboard"],
-    implementation: [
-      "Exported YOLOv8 weights to ONNX format for rapid CPU/GPU inference in Python.",
-      "Calculated vehicle trajectories, counting metrics, and risk heatmaps across road sections.",
-      "Integrated OSRM routing engine with live speed predictions to suggest optimal routes."
-    ],
-    future: ["Connect multi-camera edge streams via RTSP", "Add live incident detection alerts (accidents, stalled vehicles)", "Integrate with municipal adaptive signal systems"],
-    repo: "https://github.com/amanjha7783/Traffic_Analytics_Dashboard", visual: "traffic",
   },
   {
     slug: "dtmf-signal-lab", name: "Dual-Tone Multi-Frequency (DTMF) Signal Lab", tagline: "Keypad tone generation, WAV export & FFT audio decoding", period: "Feb 2026 – Apr 2026",

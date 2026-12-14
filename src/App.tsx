@@ -5,7 +5,8 @@ import { Hero } from "./components/Hero";
 import { About } from "./components/About";
 import { Experience } from "./components/Experience";
 import { Projects } from "./components/Projects";
-import { Achievements, Certifications, DeveloperProfiles, Skills } from "./components/Sections";
+import { Achievements, DeveloperProfiles, Skills } from "./components/Sections";
+import { Certifications } from "./components/Certifications";
 import { Contact } from "./components/Contact";
 import { Footer } from "./components/Footer";
 import { profile } from "./data/profile";
@@ -13,7 +14,7 @@ import { profile } from "./data/profile";
 export default function App() {
   useEffect(() => {
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const lenis = new Lenis({ anchors: { offset: -72 } });
+    const lenis = new Lenis({ anchors: true });
     let id = requestAnimationFrame(function raf(t) { lenis.raf(t); id = requestAnimationFrame(raf); });
     return () => { cancelAnimationFrame(id); lenis.destroy(); };
   }, []);

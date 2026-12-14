@@ -10,7 +10,7 @@ pnpm build      # production build in dist/
 ```
 
 ## Edit content
-All text lives in `src/data/` (`profile.ts`, `experience.ts`, `projects.ts`, `misc.ts`). Resume PDF: `public/Aman_Kumar_Jha_Resume.pdf`.
+Portfolio content lives in `src/data/`. Edit `projects.ts` for project cards and `certifications.ts` for courses and credentials. Add `credentialUrl` or `image` to a credential when its verification link or original thumbnail is available. The resume PDF is at `public/Aman_Kumar_Jha_Resume.pdf`.
 
 ## Contact form
 Set `VITE_CONTACT_FORM_ENDPOINT` (e.g. a Formspree endpoint `https://formspree.io/f/xxxx`) in `.env` or the host's environment variables. Without it, the form opens the visitor's email app and does not claim the message was sent.

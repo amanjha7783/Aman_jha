@@ -24,18 +24,6 @@ export const coursework = [
   "MLops"
 ];
 
-export const certifications = [
-  { title: "Cloud Computing", issuer: "NPTEL, IIT Kharagpur (Prof. Soumya Kanti Ghosh)", date: "Aug 2026 – Oct 2026" },
-  { title: "Introduction to Software Engineering", issuer: "NPTEL, IIT (ISM) Dhanbad (Prof. Subhashis Chatterjee)", date: "Aug 2026 – Oct 2026" },
-  { title: "Innovation, Business Models and Entrepreneurship", issuer: "NPTEL", date: "Aug 2025 – Oct 2025" },
-  { title: "Ethics in Engineering Practice", issuer: "NPTEL, IIT Kharagpur (Prof. Haimanti Banerji)", date: "Feb 2026 – Apr 2026" },
-  { title: "Getting Started with Deep Learning", issuer: "NVIDIA (Certificate of Competency)", date: "Apr 2026" },
-  { title: "AI for All: From Basics to GenAI Practice", issuer: "NVIDIA (Certificate of Completion)", date: "Apr 2026" },
-  { title: "AWS Academy Graduate - Cloud Developing", issuer: "AWS Academy (Training Badge)", date: "Nov 2026" },
-  { title: "Python For Data Science & AI", issuer: "IBM (Coursera)", date: "Nov 2026" },
-  { title: "Data Visualization and Dashboards with Excel and Cognos", issuer: "IBM (Coursera)", date: "Nov 2026" },
-];
-
 export const achievements = [
   {
     kind: "Hackathon",

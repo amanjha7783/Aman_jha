@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
-import { Award, Landmark, Rocket } from "lucide-react";
-import { achievements, certifications, coursework, education, skillGroups, softSkills } from "../data/misc";
+import { Landmark, Rocket } from "lucide-react";
+import { achievements, coursework, education, skillGroups, softSkills } from "../data/misc";
 import { Reveal, Section, Tag } from "./ui";
 
 export function Skills() {
@@ -65,24 +65,6 @@ export function Achievements() {
           </div>
         ))}
       </div>
-    </Section>
-  );
-}
-
-export function Certifications() {
-  return (
-    <Section id="certifications" eyebrow="Certifications" title="Courses completed">
-      <ul className="grid border-t border-ink/80 lg:grid-cols-2 lg:gap-x-[clamp(2rem,5vw,5rem)]">
-        {certifications.map((c) => (
-          <li key={c.title} className="flex gap-4 border-b border-line py-4">
-            <Award size={20} className="mt-1 shrink-0 text-signal" aria-hidden />
-            <div className="min-w-0">
-              <p className="font-bold leading-snug">{c.title}</p>
-              <p className="t-small text-muted">{c.issuer}{c.date ? ` · ${c.date}` : ""}</p>
-            </div>
-          </li>
-        ))}
-      </ul>
     </Section>
   );
 }

@@ -61,14 +61,14 @@ export function Navbar() {
             {theme === "dark" ? <Sun size={18} /> : <Moon size={18} />}
           </button>
           <a href={profile.resume} download className={`${btnPrimary} hidden !px-4 !py-2.5 !text-[0.95rem] sm:inline-flex`}><Download size={16} /> Resume</a>
-          <button className="grid h-11 w-11 place-items-center rounded-lg border border-line xl:hidden" aria-expanded={open} aria-label="Toggle menu" onClick={() => setOpen(!open)}>
+          <button className="grid h-11 w-11 place-items-center rounded-lg border border-line xl:hidden" aria-controls="mobile-navigation" aria-expanded={open} aria-label="Toggle menu" onClick={() => setOpen(!open)}>
             {open ? <X size={18} /> : <Menu size={18} />}
           </button>
         </div>
       </nav>
       <div className={`grid transition-[grid-template-rows] duration-300 xl:hidden ${open ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`}>
-        <div className="overflow-hidden">
-          <ul className="wrap border-t border-line bg-canvas py-3" inert={!open}>
+        <div className="min-h-0 overflow-hidden">
+          <ul id="mobile-navigation" className="wrap max-h-[calc(100dvh-4.25rem)] overflow-y-auto overscroll-contain border-t border-line bg-canvas py-3" inert={!open}>
             {navItems.map((n) => (
               <li key={n}><a href={`#${ids[n]}`} onClick={() => setOpen(false)} aria-current={active === ids[n] ? "true" : undefined}
                 className={`block rounded-lg px-3 py-3.5 text-lg font-medium ${active === ids[n] ? "text-accent" : "text-muted"} hover:text-ink`}>{n}</a></li>
