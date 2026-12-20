@@ -33,7 +33,7 @@ export const projects: Project[] = [
       "Sentence Transformers embed transcript chunks for retrieval. Docker uses PostgreSQL with pgvector, and local development can use SQLite.",
       "An OpenAI-compatible model endpoint powers translation, summaries, study tools, and chat.",
     ],
-    repo: "https://github.com/amanjha7783/Transcript-Ai",
+    repo: "https://github.com/amanjha7783/video-Ai-",
     visual: "video",
     image: { src: "/images/projects/videomind-ai.webp", alt: "VideoMind AI welcome screen showcasing its transcription and video study tools", width: 960, height: 540 },
   },
